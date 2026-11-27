@@ -1,0 +1,11 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    container_name: examples_qdrant
+    ports:
+      - "6336:6333"
+      - "6337:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT__SERVICE__API_KEY:?Задай QDRANT__SERVICE__API_KEY в stepik/.env}
